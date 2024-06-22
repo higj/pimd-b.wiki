@@ -1,0 +1,37 @@
+## Ubuntu
+
+1. Install **GCC 13** using:
+
+    ```console
+    sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+    sudo apt-get install g++-13
+    sudo apt-get install gcc-13
+    ```
+
+2. Download and unzip **Open MPI** (version 5.0) tarball:
+
+    ```console
+    wget https://download.open-mpi.org/release/open-mpi/v5.0/openmpi-5.0.3.tar.gz
+    gunzip -c openmpi-5.0.3.tar.gz | tar xf -
+    ```
+
+3. Install **Open MPI**:
+
+    ```console
+    cd openmpi-5.0.3
+    ./configure --prefix="/home/<user>/.openmpi"
+    sudo make all install
+    ```
+
+    (*Note*: In this example, Open MPI is installed into `/home/<user>/.openmpi`, where the Ubuntu user folder name should be substituted instead of `<user>`. You can choose a different directory. Consult the official [FAQ](https://www.open-mpi.org/faq/?category=building) for more information.)
+
+4. Clone the repository to a folder of your choosing (here referred to as `<folder>`).
+
+5. Configure **CMake**:
+    ```console
+    cmake -B <folder>/build -DCMAKE_BUILD_TYPE=Release -DNDIM=3 -DOLD_BOSONIC_ALGORITHM=0 -DCMAKE_CXX_COMPILER=g++-13 -DCMAKE_C_COMPILER=gcc-13 -DMPI_HOME=/home/<user>/.openmpi
+    ```
+6. Build the project:
+    ```console
+    cmake --build <folder>/build --config Release
+    ```
