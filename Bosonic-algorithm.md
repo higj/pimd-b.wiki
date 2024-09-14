@@ -1,8 +1,6 @@
-## Bosonic algorithm
-
 In this entry, we briefly describe the theory behind the bosonic algorithms implemented in this code.
 
-### Naive algorithm
+## Naive algorithm
 
 In the case of bosons, the partition function must be evaluated in a properly symmetrized basis. As a result, the partition function contains contributions from $N!$ permutations, where $N$ is the number of quantum particles. A naive bosonic PIMD algorithm takes into account all the $N!$ permutations. Labeling the spring energy due to a specific permutation $\sigma$ as
 
