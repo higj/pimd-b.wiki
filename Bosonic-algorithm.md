@@ -70,4 +70,4 @@ $$
 e^{-\beta V^{\left[1,N\right]}}=\frac{1}{N}\sum_{k=1}^{N}e^{-\beta\left(V^{\left[1,N-k\right]}+E^{\left[N-k+1,N\right]}\right)},
 $$
 
-where $V^{[1,0]}=0$ and where the *cycle energies*, $E^{u,v}$, have their own recurrence. As shown in the paper, this allows an efficient implementation of bosonic PIMD that scales quadratically with the number of particles. This algorithm is implemented in the files `bosonic_exchange.h` and `bosonic_exchange.cpp`, and it is used as a default algorithm unless specified otherwise during the compilation process.
+where $V^{[1,0]}=0$ and where the *cycle energies*, $E^{[u,v]}$, have their own recurrence. As shown in the paper, this allows an efficient implementation of bosonic PIMD that scales quadratically with the number of particles. This algorithm is implemented in the files `bosonic_exchange.h` and `bosonic_exchange.cpp`, and it is used as a default algorithm unless specified otherwise during the compilation process.
