@@ -62,7 +62,7 @@ is the spring energy of the interior beads.
 
 This naive algorithm is implemented in the files `old_bosonic_exchange.h` and `old_bosonic_exchange.cpp`. It can be enabled by setting the preprocessor directive `OLD_BOSONIC_ALGORITHM` to `1`.
 
-## Quadratic algorithm,
+## Quadratic algorithm
 
 It is possible to avoid explicit enumeration of all the $N!$ permutations. [Feldman *et al.*](https://doi.org/10.1063/5.0173749) have shown, that the naive effective bosonic potential can be replaced with a different potential, $V^{[1, N]}$, that does not alter the partition function. The crucial point is that $V^{[1, N]}$ is given by the recurrence relation
 
