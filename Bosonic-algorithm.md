@@ -58,4 +58,16 @@ $$
 E_{\mathrm{sp,interior}}=\frac{1}{2}m\omega_{P}^{2}\sum_{\ell=1}^{N}\sum_{j=1}^{P-1}\left(\mathbf{r}_ {\ell}^{j}-\mathbf{r}_ {\ell}^{j+1}\right)^{2},
 $$
 
-is the spring energy of the interior beads.
+is the spring energy of the interior beads. 
+
+This naive algorithm is implemented in the files `old_bosonic_exchange.h` and `old_bosonic_exchange.cpp`. It can be enabled by setting the preprocessor directive `OLD_BOSONIC_ALGORITHM` to `1`.
+
+## Quadratic algorithm,
+
+It is possible to avoid explicit enumeration of all the $N!$ permutations. [Feldman *et al.*](https://doi.org/10.1063/5.0173749) have shown, that the naive effective bosonic potential can be replaced with a different potential, $V^{[1, N]}$, that does not alter the partition function. The crucial point is that $V^{[1, N]}$ is given by the recurrence relation
+
+$$
+e^{-\beta V^{\left[1,N\right]}}=\frac{1}{N}\sum_{k=1}^{N}e^{-\beta\left(V^{\left[1,N-k\right]}+E^{\left[N-k+1,N\right]}\right)},
+$$
+
+where $V^{[1,0]}=0$ and where the *cycle energies*, $E^{u,v}$, have their own recurrence. As shown in the paper, this allows an efficient implementation of bosonic PIMD that scales quadratically with the number of particles. This algorithm is implemented in the files `bosonic_exchange.h` and `bosonic_exchange.cpp`, and it is used as a default algorithm unless specified otherwise during the compilation process.
