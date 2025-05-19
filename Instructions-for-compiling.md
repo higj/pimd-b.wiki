@@ -29,7 +29,7 @@
 
 5. Configure **CMake**:
     ```console
-    cmake -B <folder>/build -DCMAKE_BUILD_TYPE=Release -DNDIM=3 -DOLD_BOSONIC_ALGORITHM=0 -DCMAKE_CXX_COMPILER=g++-13 -DCMAKE_C_COMPILER=gcc-13 -DMPI_HOME=/home/<user>/.openmpi
+    cmake -B <folder>/build -DCMAKE_BUILD_TYPE=Release -DNDIM=3 -DFACTORIAL_BOSONIC_ALGORITHM=0 -DCMAKE_CXX_COMPILER=g++-13 -DCMAKE_C_COMPILER=gcc-13 -DMPI_HOME=/home/<user>/.openmpi
     ```
 6. Build the project:
     ```console
